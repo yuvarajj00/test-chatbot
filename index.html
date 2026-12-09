@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="description" content="Reliable home appliance and HVAC repair with instant scheduling, verified technicians, and 24/7 autonomous AI support." />
+  <title>Fixji Services — Home Appliance &amp; HVAC Repair</title>
+  <style>
+    /* ==========================================================================
+       1. Design Tokens (Dark Mode)
+       ========================================================================== */
+    :root {
+      --bg-canvas: #070b14;
+      --bg-surface: #0f172a;
+      --bg-surface-elevated: #162036;
+      --bg-header: rgba(7, 11, 20, 0.82);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.24);
+      --border-accent: rgba(59, 130, 246, 0.4);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.14);
+      --accent-glow: rgba(37, 99, 235, 0.35);
+      --accent-text: #60a5fa;
+      --success: #22c55e;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 9999px;
+
+      --shadow-card: 0 10px 30px -12px rgba(2, 6, 23, 0.7);
+      --shadow-accent: 0 8px 24px -4px var(--accent-glow);
+      --container-max: 1120px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    /* ==========================================================================
+       2. Base & Reset
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37, 99, 235, 0.18), transparent),
+        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.06), transparent 45%);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-text);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 1rem;
+      z-index: 100;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+    }
+
+    /* ==========================================================================
+       3. Layout Primitives & Reusable Components
+       ========================================================================== */
+    .container {
+      width: min(var(--container-max), calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding-block: 4rem;
+    }
+
+    .section-header {
+      max-width: 640px;
+      margin-bottom: 2.25rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.45rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: var(--shadow-accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 10px 28px -4px rgba(37, 99, 235, 0.48);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-surface-elevated);
+      border-color: var(--border-accent);
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(22, 32, 54, 0.72), rgba(15, 23, 42, 0.92));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+
+    .icon-badge {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-text);
+      margin-bottom: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* ==========================================================================
+       4. Header & Navigation
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-header);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      min-height: 4.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent), #1d4ed8);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       5. Hero Section
+       ========================================================================== */
+    .hero {
+      padding-block: 4.5rem 3.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.15rem, 4.5vw, 3.35rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-copy .lead {
+      font-size: 1.12rem;
+      color: var(--text-secondary);
+      max-width: 54ch;
+      margin-bottom: 1.85rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    .trust-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      list-style: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .trust-list li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .status-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.16);
+      flex-shrink: 0;
+    }
+
+    .hero-panel {
+      background: linear-gradient(160deg, rgba(22, 32, 54, 0.92), rgba(15, 23, 42, 0.98));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: 0 24px 48px -18px rgba(2, 6, 23, 0.85);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .panel-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .panel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .panel-rows {
+      display: grid;
+      gap: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .panel-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 1rem;
+      background: rgba(7, 11, 20, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+    }
+
+    .panel-row span:first-child {
+      color: var(--text-muted);
+    }
+
+    .panel-row span:last-child {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .panel-footer-btn {
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       6. Cards, Steps & CTA Banner
+       ========================================================================== */
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .steps-list {
+      list-style: none;
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 1rem;
+    }
+
+    .cta-banner {
+      background:
+        radial-gradient(circle at 90% 20%, rgba(37, 99, 235, 0.22), transparent 55%),
+        var(--bg-surface);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.45rem, 2.6vw, 1.85rem);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-banner p {
+      color: var(--text-secondary);
+      max-width: 52ch;
+    }
+
+    /* ==========================================================================
+       7. Footer
+       ========================================================================== */
+    .site-footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(7, 11, 20, 0.75);
+      padding-block: 2.25rem 3.5rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      list-style: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       8. Responsive Breakpoints & Reduced Motion
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cta-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-block: 3rem 2.25rem;
+      }
+
+      .section {
+        padding-block: 2.75rem;
+      }
+
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .btn,
+      .cta-banner .btn {
+        width: 100%;
+      }
+
+      .cta-banner {
+        padding: 1.75rem;
+      }
+
+      .site-footer {
+        padding-bottom: 5.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .btn,
+      .card {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">&#9889;</span>
+        <span>Fixji Services</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#benefits">Benefits</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#support">Support</a></li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        class="btn btn-primary"
+        onclick="window.AgenticWidget && window.AgenticWidget.open()">
+        Chat with Support
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            24/7 Autonomous Dispatch &amp; Support
+          </span>
+          <h1 id="hero-title">Reliable Home Appliance &amp; HVAC Repair</h1>
+          <p class="lead">
+            Instant scheduling, verified technicians, and 24/7 autonomous support so you can get
+            essential home systems back online without the wait.
+          </p>
+
+          <div class="hero-actions">
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="window.AgenticWidget && window.AgenticWidget.open()">
+              Schedule a Repair Now
+            </button>
+            <a class="btn btn-secondary" href="#services">
+              Explore Services
+            </a>
+          </div>
+
+          <ul class="trust-list" aria-label="Service guarantees">
+            <li><span class="status-dot" aria-hidden="true"></span> Background-checked technicians</li>
+            <li><span class="status-dot" aria-hidden="true"></span> Upfront estimates</li>
+            <li><span class="status-dot" aria-hidden="true"></span> Voice &amp; chat assistant</li>
+          </ul>
+        </div>
+
+        <aside class="hero-panel" aria-label="Live service desk overview">
+          <div class="panel-header">
+            <span class="panel-title">Autonomous Support Desk</span>
+            <span class="panel-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              Online 24/7
+            </span>
+          </div>
+          <div class="panel-rows">
+            <div class="panel-row">
+              <span>Coverage</span>
+              <span>Appliances &amp; HVAC</span>
+            </div>
+            <div class="panel-row">
+              <span>Pricing Model</span>
+              <span>Upfront Estimates</span>
+            </div>
+            <div class="panel-row">
+              <span>Assistant Access</span>
+              <span>Text &amp; Voice Enabled</span>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="btn btn-secondary panel-footer-btn"
+            onclick="window.AgenticWidget && window.AgenticWidget.open()">
+            Open AI Assistant
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="benefits" class="section" aria-labelledby="benefits-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Why Fixji</span>
+          <h2 id="benefits-title">Built around clarity, trust, and fast resolution</h2>
+          <p>Every visit pairs vetted repair specialists with straightforward pricing and round-the-clock AI help.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <h3>Certified Experts</h3>
+            <p>All technicians undergo rigorous background and technical checks.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <path d="M7 10h10" />
+                <path d="M7 14h6" />
+              </svg>
+            </div>
+            <h3>Transparent Estimates</h3>
+            <p>Upfront pricing with zero hidden convenience fees or markups.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </div>
+            <h3>Autonomous AI Assistance</h3>
+            <p>Ask our AI assistant on the bottom-right corner any questions 24/7.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Services</span>
+          <h2 id="services-title">Appliance &amp; climate systems we service</h2>
+          <p>Diagnostics, preventive maintenance, and repair across major residential equipment.</p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <h3>HVAC &amp; Thermostats</h3>
+            <p>Heating, cooling, airflow checks, and seasonal tune-ups for year-round comfort.</p>
+          </article>
+          <article class="card">
+            <h3>Kitchen Appliances</h3>
+            <p>Refrigerators, ovens, cooktops, and dishwashers diagnosed and repaired reliably.</p>
+          </article>
+          <article class="card">
+            <h3>Laundry Systems</h3>
+            <p>Front-load and top-load washers and dryers serviced with upfront parts estimates.</p>
+          </article>
+          <article class="card">
+            <h3>Quick Triage</h3>
+            <p>Share symptoms with our AI assistant anytime to book the right specialist faster.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Process</span>
+          <h2 id="how-title">How repair scheduling works</h2>
+          <p>Go from troubleshooting to confirmed booking in three simple steps.</p>
+        </div>
+
+        <ol class="grid-3 steps-list">
+          <li class="card">
+            <span class="step-number">1</span>
+            <h3>Describe the issue</h3>
+            <p>Start a chat or voice conversation with our bottom-right assistant anytime.</p>
+          </li>
+          <li class="card">
+            <span class="step-number">2</span>
+            <h3>Review your estimate</h3>
+            <p>Receive clear, upfront pricing before confirming a repair window.</p>
+          </li>
+          <li class="card">
+            <span class="step-number">3</span>
+            <h3>Verified repair visit</h3>
+            <p>A background-checked technician arrives prepared to fix the problem.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="support" class="section" aria-labelledby="support-title">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2 id="support-title">Need help with an appliance or HVAC issue now?</h2>
+            <p>Launch the 24/7 AI assistant in the bottom-right corner for instant answers, troubleshooting, or scheduling.</p>
+          </div>
+          <button
+            type="button"
+            class="btn btn-primary"
+            onclick="window.AgenticWidget && window.AgenticWidget.open()">
+            Launch AI Assistant
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Fixji Services Inc. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+      </ul>
+    </div>
+  </footer>
+
+<!-- <script
+  src="https://frontend-tau-wheat-3y05l2lu0w.vercel.app/widget/widget.js"
+  data-gateway-url="https://agenticmate-ghcr.salmontree-7b8fa683.koreacentral.azurecontainerapps.io"
+  data-widget-id="w_pub_bda09016"
+  data-template="compact"
+  data-name="weatherAgent Assistant"
+  data-subtitle="Powered by AgenticMate AI"
+  data-color="#2563eb"
+  data-position="bottom-right"
+  data-welcome="Hi there! How can I help you today?"
+  data-voice="true"
+  data-voice-auto="true"
+  defer>
+</script> -->
+
+<!-- <script
+  src="https://frontend-tau-wheat-3y05l2lu0w.vercel.app/widget/widget.js"
+  data-gateway-url="https://agenticmate-ghcr.salmontree-7b8fa683.koreacentral.azurecontainerapps.io"
+  data-widget-id="w_pub_35f4fdd7"
+  data-template="minimal-pill"
+  data-name="News-Ai-Agent Assistant"
+  data-subtitle="Powered by AgenticMate AI"
+  data-color="#f59e0b"
+  data-position="bottom-right"
+  data-welcome="Hi there! How can I help you today?"
+  defer>
+</script> -->
+<script
+  src="https://frontend-tau-wheat-3y05l2lu0w.vercel.app/widget/widget.js"
+  data-gateway-url="https://agenticmate-ghcr.salmontree-7b8fa683.koreacentral.azurecontainerapps.io"
+  data-widget-id="w_pub_5ea67d7d"
+  data-template="minimal-pill"
+  data-name="weatherAgent Assistant"
+  data-subtitle="Powered by AgenticMate AI"
+  data-color="#ec4899"
+  data-position="bottom-left"
+  data-welcome="Hi there! How can I help you today?"
+  data-voice="true"
+  data-voice-auto="true"
+  defer>
+</script>
+</body>
+</html>
